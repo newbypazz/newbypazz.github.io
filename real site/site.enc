@@ -116,7 +116,99 @@
        Live Users: <span id="userCount">0</span>
     </div>
 
-    <center id="buttonsContainer"></center>
+    <center>
+      <button id="gameSubmissions" class="game-button">REQUEST A GAME TO BE ADDED!</button>
+      <button id="thisSite" class="game-button">about:blank</button>
+      <button id="onlineChatroomsButton" class="game-button">Online Chat</button>
+      <button id="windowsXp" class="game-button">Windows XP</button>
+      <button id="wedoProxy" class="game-button">WeDo Proxy</button>
+      <button id="wifiPass" class="game-button">Wifi Passwords</button>
+      <button id="geminiMethod" class="game-button">Gemini Unblock Method</button>
+      <button id="vex6Button" class="game-button">Vex 6</button>
+      <button id="slowRoadsButton" class="game-button">Slow.Roads</button>
+      <button id="clusterTrucksButton" class="game-button">Cluster Trucks</button>
+      <button id="motoX3MButton" class="game-button">Moto.X3M</button>
+      <button id="snowRider3DButton" class="game-button">Snow Rider 3D</button>
+      <button id="happyWheelsButton" class="game-button">Happy Wheels</button>
+      <button id="cookieClickerButton" class="game-button">Cookie Clicker</button>
+      <button id="driftHuntersButton" class="game-button">Drift Hunters</button>
+      <button id="clickSpeedTest" class="game-button">Click Speed Test</button>
+      <button id="superMarioSixtyfour" class="game-button">Super Mario 64</button>
+      <button id="twentyFourtyEight" class="game-button">2048</button>
+      <button id="onevOneLol" class="game-button">1v1 Lol</button>
+      <button id="amongUs" class="game-button">Among Us</button>
+      <button id="baldisBasics" class="game-button">Baldis Basics</button>
+      <button id="bitLife" class="game-button">BitLife</button>
+      <button id="chromeDino" class="game-button">Chrome Dino</button>
+      <button id="driftBoss" class="game-button">Drift Boss</button>
+      <button id="flappyBird" class="game-button">Flappy Bird</button>
+      <button id="geometryDash" class="game-button">Geometry Dash Lite</button>
+      <button id="geometryDashSubzero" class="game-button">Geometry Dash Subzero</button>
+      <button id="googleSnake" class="game-button">Google Snake</button>
+      <button id="minecraftWeb" class="game-button">Minecraft</button>
+      <button id="slopeOne" class="game-button">Slope</button>
+      <button id="stackGame" class="game-button">Stack</button>
+      <button id="fiveNights" class="game-button">FNAF</button>
+      <button id="templeRun" class="game-button">Temple Run</button>
+      <button id="tunnelRush" class="game-button">Tunnel Rush</button>
+      <button id="memoryGame" class="game-button">Memory Game</button>
+      <button id="coreBall" class="game-button">Core Ball</button>
+      <button id="runThree" class="game-button">Run 3</button>
+      <button id="fruitNinja" class="game-button">Fruit Ninja</button>
+      <button id="raftwarsTwo" class="game-button">Raft Wars 2</button>
+      <button id="timeShooter" class="game-button">Time Shooter</button>
+      <button id="stickDuel" class="game-button">Stick Duel</button>
+      <button id="rooftopSnipers" class="game-button">Rooftop Snipers</button>
+      <button id="tubeJumpers" class="game-button">Tube Jumpers</button>
+      <button id="gravityGuy" class="game-button">Gravity Guy</button>
+      <button id="doodleJump" class="game-button">Doodle Jump</button>
+      <button id="monkeyMart" class="game-button">Monkey Mart</button>
+      <button id="deathRun" class="game-button">Death Run</button>
+      <button id="normalTetris" class="game-button">Tetris</button>
+      <button id="sandTetris" class="game-button">Sand Tetris</button>
+      <button id="duckLife" class="game-button">Duck Life</button>
+      <button id="madalinstuntcarsOne" class="game-button">Madalin Stunt Cars</button>
+      <button id="madalinstuntcarsOnline" class="game-button">Madalin Stunt Cars Online</button>
+      <button id="fireboyandwaterGirl" class="game-button">Fireboy and Watergirl</button>
+      <button id="pacMan" class="game-button">Pac Man</button>
+      <button id="tomboftheMask" class="game-button">Tomb Of The Mask</button>
+      <button id="crossyRoad" class="game-button">Crossy Road</button>
+      <button id="bobtheRobber" class="game-button">Bob The Robber</button>
+      <button id="doomGame" class="game-button">Doom</button>
+      <button id="towercrashthreeDee" class="game-button">Tower Crash 3D</button>
+      <button id="pouGame" class="game-button">Pou</button>
+      <button id="mergeroundRacers" class="game-button">Merge Round Racers</button>
+      <button id="xx142b2Exe" class="game-button">xx142-b2.exe</button>
+      <button id="roadBlocks" class="game-button">Road Blocks</button>
+      <button id="stickmanHook" class="game-button">Stickman Hook</button>
+      <button id="tinyFishing" class="game-button">Tiny Fishing</button>
+      <button id="subwaySurfers" class="game-button">Subway Surfers</button>
+      <button id="tanukiSunset" class="game-button">Tanuki Sunset</button>
+      <button id="nzPort" class="game-button">NZ Portable</button>
+      <button id="circleSurvivor" class="game-button">Circle Survivor</button>
+      <button id="earntoDie" class="game-button">Earn To Die</button>
+      <button id="bloonsTd" class="game-button">Bloons TD</button>
+      <button id="vampireSurvivors" class="game-button">Vampire Survivors</button>
+      <button id="idleRestaurants" class="game-button">Idle Restaurants</button>
+      <button id="getawayShootout" class="game-button">Getaway Shootout</button>
+      <button id="retroBowl" class="game-button">Retro Bowl</button>
+      <button id="retroBowlcollage" class="game-button">Retro Bowl College</button>
+      <button id="smashKarts" class="game-button">Smash Karts</button>
+      <button id="savetheDoge" class="game-button">Save The Doge</button>
+      <button id="mineSweeper" class="game-button">Minesweeper</button>
+      <button id="crazycattleThreedee" class="game-button">Crazy Cattle 3D</button>
+      <button id="googleFeud" class="game-button">Google Feud</button>
+      <button id="solitaireGame" class="game-button">Solitaire</button>
+      <button id="pokerGame" class="game-button">Poker</button>
+      <button id="blackJack" class="game-button">Blackjack</button>
+      <button id="asmallworldCup" class="game-button">A Small World Cup</button>
+      <button id="tenminutesuntilDawn" class="game-button">10 Minutes Until Dawn</button>
+      <button id="asmallWorldcup" class="game-button">A Small World Cup</button>
+      <button id="mergeMelon" class="game-button">Merge Mellon</button>
+      <button id="plantsvsZombies" class="game-button">Plants VS Zombies</button>
+      <button id="rocketPult" class="game-button">Rocketpult</button>
+      <button id="gtaThree" class="game-button">GTA</button>
+    </center>
     
     <button id="adminToggleBtn">Open Panel</button> // add back neonAscend - add back artificialIntelegence - add back windowsEmulatorButton
 
@@ -146,110 +238,99 @@
           setTimeout(() => splash.style.display = 'none', 1000);
         });
 
-        // Base64-encoded JSON array of [id, title, url, directFlag, tip]
-        const ENCODED_ENTRIES = [
-          "WyJnYW1lU3VibWlzc2lvbnMiLCJSRVFVRVNUIEEgR0FNRSBUTyBCRSBBRERFRCEiLCJodHRwczovL2Zvcm1zLmdsZS9Zb1AxOVA5VDI0Y2hDNHp2OSIsMCwiIl0=",
-          "WyJ0aGlzU2l0ZSIsImFib3V0OmJsYW5rIiwiaHR0cHM6Ly9jbGRieXBhenouZ2l0aHViLmlvLyIsMCwiIl0=",
-          "WyJvbmxpbmVDaGF0cm9vbXNCdXR0b24iLCJPbmxpbmUgQ2hhdCIsImh0dHBzOi8vbm9kZWNyeXB0LnJ1bm5lcnRhZ3ZyLndvcmtlcnMuZGV2LyIsMCwiSk9JTiBUSEUgQllQQVpaIENIQVQgUk9PTSEgXG5cbk5vZGUgTmFtZTogQllQQVpaIFxuTm9kZSBQYXNzd29yZDogYnlwYXp6Il0=",
-          "WyJ3aW5kb3dzWHAiLCJXaW5kb3dzIFhQIiwiaHR0cHM6Ly93aW4zMi5ydW4vIiwwLCJXZWJzaXRlcyB3aWxsIHN0aWxsIGJlIGJsb2NrZWQgb24gaGVyZSBvbiBpbnRlcm5ldCBleHBsb3JlciBiZWNhdXNlIGl0IHVzZXMgeW91ciBkZXZpY2VzIGJyb3dzZXIgaW5zdGVhZCBvZiBpdHMgb3duLCBhbHNvIHRoYXQgbWFrZXMgaXQgc28gc29tZSB3ZWJzaXRlcyB3b250IHdvcmsuXG4gQnV0IHRoaXMgYWN0dWFsbHkgcnVucyByZWFsIHdpbmRvd3MgeHAgYW5kIGV2ZXJ5dGhpbmcgd29ya3MuIl0=",
-          "WyJ3ZWRvUHJveHkiLCJXZURvIFByb3h5IiwiaHR0cHM6Ly9wYXN0ZWJpbi5jb20vcmF3L3dUWUhoQWN5IiwxLCJGb2xsb3cgVGhlIEluc3RydWN0aW9ucyBPbiBUaGUgUGFnZSEiXQ==",
-          "WyJ3aWZpUGFzcyIsIldpZmkgUGFzc3dvcmRzIiwiaHR0cHM6Ly9wYXN0ZWJpbi5jb20vcmF3L3JuWFVhQVZyIiwxLCJUSElTIElTIFNJTVBMWSBDUkVBVEVEIE9OTFkgRk9SIFVTRVJTIFRPIEJFIEFCTEUgVE8gQ09OTkVDVCBUTyBPVEhFUiBXUFMgV0lGSSBORVRXT1JLUyBJRiBUSEVZIE5FRUQgVE8hIl0=",
-          "WyJnZW1pbmlNZXRob2QiLCJHZW1pbmkgVW5ibG9jayBNZXRob2QiLCJodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvN1k1d2FXbTUiLDEsIkZvbGxvdyBUaGUgSW5zdHJ1Y3Rpb25zIE9uIFRoZSBQYWdlIl0=",
-          "WyJ2ZXg2QnV0dG9uIiwiVmV4IDYiLCJodHRwczovL3NjcmlwdC5nb29nbGUuY29tL21hY3Jvcy9zL0FLZnljYnppNUkwMFY1RTRVb1dLTndZTXBheld5WERzMUo0bTBodWkwOTM3bEZ6TVJLczMxUUdaM3JjVUhScm9BdDEzd21jOXR3L2V4ZWMiLDAsIiJd",
-          "WyJzbG93Um9hZHNCdXR0b24iLCJTbG93LlJvYWRzIiwiaHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6cURBMlNudVZaM0RSZWx4eGJVeFNWOVoxUkp6X2dRZkRSeDA2V1VwZ3BwV2dyZERFRXJ0WjFMZXY5TzZqMnc5aW9CUS9leGVjIiwwLCIiXQ==",
-          "WyJjbHVzdGVyVHJ1Y2tzQnV0dG9uIiwiQ2x1c3RlciBUcnVja3MiLCJodHRwczovL3NjcmlwdC5nb29nbGUuY29tL21hY3Jvcy9zL0FLZnljYnc2ZThmZmxiZnlkVjdrb201aWQwOW5LYU02aXgwaExsWEhiczNYSE9ueHpybmRVZ1B0SFVIRU5yd0tvbUkySHBrMy9leGVjIiwwLCIiXQ==",
-          "WyJtb3RvWDNNQnV0dG9uIiwiTW90by5YM00iLCJodHRwczovL3NjcmlwdC5nb29nbGUuY29tL21hY3Jvcy9zL0FLZnljYnc3X3pHMDJaTVhuUFNkd0N4MENjbU44ZVhfMEJrMzcxNVRTUC1FZ2xiMUR5VmhwN1J4U2h1WHE0cUo4UTJzN2NuVy9leGVjIiwwLCIiXQ==",
-          "WyJzbm93UmlkZXIzREJ1dHRvbiIsIlNub3cgUmlkZXIgM0QiLCJodHRwczovL3NjcmlwdC5nb29nbGUuY29tL21hY3Jvcy9zL0FLZnljYnc1Wi1SeWdfSmZJSURZSDdwenpQS1hscjJ0TjBIQ3ctdFRfWnZ4QkdEUHNERFk0MWV3UFZuZVZlTHplbGZwbkJhYi9leGVjIiwwLCIiXQ==",
-          "WyJoYXBweVdoZWVsc0J1dHRvbiIsIkhhcHB5IFdoZWVscyIsImh0dHBzOi8vc2NyaXB0Lmdvb2dsZS5jb20vbWFjcm9zL3MvQUtmeWNieWZNUFZJR3g2ZEpQcllLZUU5ZTRFcmo5NDktZEgyOHBXVlJqZFYxdmdub3lscEJWOGFmMDNKTkxvejJNd0FJQkxFQ2cvZXhlYyIsMCwiIl0=",
-          "WyJjb29raWVDbGlja2VyQnV0dG9uIiwiQ29va2llIENsaWNrZXIiLCJodHRwczovL3NjcmlwdC5nb29nbGUuY29tL21hY3Jvcy9zL0FLZnljYnhHTTM1SjI5TmtPLTJMWWp4V2pfY0E5SVVhYVh5cGtVeS1McVh5TFJiR1R6MFI2bFhtQUVhcHoxU1ROMWpsVElSYXZ3L2V4ZWMiLDAsIiJd",
-          "WyJkcmlmdEh1bnRlcnNCdXR0b24iLCJEcmlmdCBIdW50ZXJzIiwiaHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J3OGlIUHFkVkZFenF1VVliTnhGVkF1MVR3NE5yaTVTV01STGRQX2M3YTg0dkNPSFZHN1lVV3VoalNWcHRnMVNWSHIvZXhlYyIsMCwiIl0=",
-          "WyJjbGlja1NwZWVkVGVzdCIsIkNsaWNrIFNwZWVkIFRlc3QiLCJodHRwczovL3d3dy5yYXBpZHRhYmxlcy5jb20vdG9vbHMvY2xpY2stdGVzdC5odG1sIiwxLCIiXQ==",
-          "WyJzdXBlck1hcmlvU2l4dHlmb3VyIiwiU3VwZXIgTWFyaW8gNjQiLCJodHRwczovL25vdGFuMTI3LmdpdGh1Yi5pby9TTTY0LVBDLVBvcnQtV2ViR0wvIiwwLCIiXQ==",
-          "WyJ0d2VudHlGb3VydHlFaWdodCIsIjIwNDgiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS8yMDQ4L2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJvbmV2T25lTG9sIiwiMXYxIExvbCIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1LzF2MS5sb2wvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJhbW9uZ1VzIiwiQW1vbmcgVXMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9hbW9uZy11cy9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJiYWxkaXNCYXNpY3MiLCJCYWxkaXMgQmFzaWNzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvYmFsZGlzLWJhc2ljcy9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJiaXRMaWZlIiwiQml0TGlmZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2JpdGxpZmUvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJjaHJvbWVEaW5vIiwiQ2hyb21lIERpbm8iLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9jaHJvbWUtZGluby9pbmRleC5odG1sIiwwLCJQcmVzcyBUaGUgRGlubyBXaXRoIFlvdXIgRmluZ2VyIChVc2luZyBUb3VjaHNjcmVlbikgSWYgSXQgRG9lc250IFdvcmsgV2l0aCBZb3VyIE1vdXNlIFRvIFN0YXJ0ISJd",
-          "WyJkcmlmdEJvc3MiLCJEcmlmdCBCb3NzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvZHJpZnQtYm9zcy9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJmbGFwcHlCaXJkIiwiRmxhcHB5IEJpcmQiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9mbGFwcHktYmlyZC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJnZW9tZXRyeURhc2giLCJHZW9tZXRyeSBEYXNoIExpdGUiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9nZW9kYXNoL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJnZW9tZXRyeURhc2hTdWJ6ZXJvIiwiR2VvbWV0cnkgRGFzaCBTdWJ6ZXJvIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvZ2VvZGFzaC1zdWJ6ZXJvL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJnb29nbGVTbmFrZSIsIkdvb2dsZSBTbmFrZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2dvb2dsZS1zbmFrZS9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJtaW5lY3JhZnRXZWIiLCJNaW5lY3JhZnQiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9taW5lY3JhZnQtMS41LjIvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJzbG9wZU9uZSIsIlNsb3BlIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvc2xvcGUvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJzdGFja0dhbWUiLCJTdGFjayIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3N0YWNrL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJmaXZlTmlnaHRzIiwiRk5BRiIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2ZuYWYtMi9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJ0ZW1wbGVSdW4iLCJUZW1wbGUgUnVuIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvdGVtcGxlLXJ1bi0yL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJ0dW5uZWxSdXNoIiwiVHVubmVsIFJ1c2giLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS90dW5uZWwtcnVzaC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJtZW1vcnlHYW1lIiwiTWVtb3J5IEdhbWUiLCJodHRwczovL21lbW9yeS1nYW1lZWVlLm5ldGxpZnkuYXBwLyIsMCwiIl0=",
-          "WyJjb3JlQmFsbCIsIkNvcmUgQmFsbCIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2NvcmUtYmFsbC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJydW5UaHJlZSIsIlJ1biAzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvZmxhc2gvcnVuLTMvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJmcnVpdE5pbmphIiwiRnJ1aXQgTmluamEiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9mcnVpdC1uaW5qYS9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJyYWZ0d2Fyc1R3byIsIlJhZnQgV2FycyAyIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvZmxhc2gvcmFmdC13YXJzLTIvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJ0aW1lU2hvb3RlciIsIlRpbWUgU2hvb3RlciIsImh0dHBzOi8va3J1dGFuc2gxMjMuZ2l0aHViLmlvL2trLWdhbWVzLWJldGEvdGltZXNob290ZXIzLmh0bWwiLDAsIiJd",
-          "WyJzdGlja0R1ZWwiLCJTdGljayBEdWVsIiwiaHR0cHM6Ly9rcnV0YW5zaDEyMy5naXRodWIuaW8va2stZ2FtZXMtYmV0YS9zdGlja2R1YWwuaHRtbCIsMCwiIl0=",
-          "WyJyb29mdG9wU25pcGVycyIsIlJvb2Z0b3AgU25pcGVycyIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3Jvb2Z0b3Atc25pcGVycy9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJ0dWJlSnVtcGVycyIsIlR1YmUgSnVtcGVycyIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3R1YmUtanVtcGVycy9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJncmF2aXR5R3V5IiwiR3Jhdml0eSBHdXkiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9mbGFzaC9ncmF2aXR5LWd1eS9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJkb29kbGVKdW1wIiwiRG9vZGxlIEp1bXAiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9kb29kbGUtanVtcC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJtb25rZXlNYXJ0IiwiTW9ua2V5IE1hcnQiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9tb25rZXltYXJ0L2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJkZWF0aFJ1biIsIkRlYXRoIFJ1biIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2RlYXRoLXJ1bi0zZC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJub3JtYWxUZXRyaXMiLCJUZXRyaXMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS90d2l0Y2gtdGV0cmlzL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJzYW5kVGV0cmlzIiwiU2FuZCBUZXRyaXMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9zYW5kdHJpeC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJkdWNrTGlmZSIsIkR1Y2sgTGlmZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2ZsYXNoL2R1Y2stbGlmZS9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJtYWRhbGluc3R1bnRjYXJzT25lIiwiTWFkYWxpbiBTdHVudCBDYXJzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvbWFkYWxpbi1zdHVudC1jYXJzLTIvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJtYWRhbGluc3R1bnRjYXJzT25saW5lIiwiTWFkYWxpbiBTdHVudCBDYXJzIE9ubGluZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L21hZGFsaW4tc3R1bnQtY2Fycy0zL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJmaXJlYm95YW5kd2F0ZXJHaXJsIiwiRmlyZWJveSBhbmQgV2F0ZXJnaXJsIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvZmlyZWJveS1hbmQtd2F0ZXJnaXJsLTEvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJwYWNNYW4iLCJQYWMgTWFuIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvcGFjbWFuL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJ0b21ib2Z0aGVNYXNrIiwiVG9tYiBPZiBUaGUgTWFzayIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3RvdG0vaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJjcm9zc3lSb2FkIiwiQ3Jvc3N5IFJvYWQiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9jcm9zc3ktcm9hZC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJib2J0aGVSb2JiZXIiLCJCb2IgVGhlIFJvYmJlciIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2JvYi10aGUtcm9iYmVyLTIvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJkb29tR2FtZSIsIkRvb20iLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9kb29tL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJ0b3dlcmNyYXNodGhyZWVEZWUiLCJUb3dlciBDcmFzaCAzRCIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3Rvd2VyLWNyYXNoLTNkL2luZGV4Lmh0bWwiLDAsIlRvdWNoIFNjcmVlbiBPbmx5ISJd",
-          "WyJwb3VHYW1lIiwiUG91IiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvcG91L2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJtZXJnZXJvdW5kUmFjZXJzIiwiTWVyZ2UgUm91bmQgUmFjZXJzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvbWVyZ2Utcm91bmQtcmFjZXJzL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJ4eDE0MmIyRXhlIiwieHgxNDItYjIuZXhlIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUveHgxNDItYjIuZXhlL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJyb2FkQmxvY2tzIiwiUm9hZCBCbG9ja3MiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9yb2FkYmxvY2tzL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJzdGlja21hbkhvb2siLCJTdGlja21hbiBIb29rIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvc3RpY2ttYW4taG9vay9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJ0aW55RmlzaGluZyIsIlRpbnkgRmlzaGluZyIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3RpbnktZmlzaGluZy9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJzdWJ3YXlTdXJmZXJzIiwiU3Vid2F5IFN1cmZlcnMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9zdWJ3YXktc3VyZmVycy11bml0eS9taWFtaS5odG1sIiwwLCIiXQ==",
-          "WyJ0YW51a2lTdW5zZXQiLCJUYW51a2kgU3Vuc2V0IiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvdGFudWtpLXN1bnNldC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJuelBvcnQiLCJOWiBQb3J0YWJsZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L256cC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJjaXJjbGVTdXJ2aXZvciIsIkNpcmNsZSBTdXJ2aXZvciIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2NpcmNsLXN1cnZpdm9yL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJlYXJudG9EaWUiLCJFYXJuIFRvIERpZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2Vhcm4tdG8tZGllLTIvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJibG9vbnNUZCIsIkJsb29ucyBURCIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2ZsYXNoL2Jsb29ucy10ZC00L2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJ2YW1waXJlU3Vydml2b3JzIiwiVmFtcGlyZSBTdXJ2aXZvcnMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS92YW1waXJlLXN1cnZpdm9ycy9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJpZGxlUmVzdGF1cmFudHMiLCJJZGxlIFJlc3RhdXJhbnRzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvaWRsZS1yZXN0YXVyYW50cy9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJnZXRhd2F5U2hvb3RvdXQiLCJHZXRhd2F5IFNob290b3V0IiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvZ2V0YXdheS1zaG9vdG91dC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJyZXRyb0Jvd2wiLCJSZXRybyBCb3dsIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvcmV0cm8tYm93bC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJyZXRyb0Jvd2xjb2xsYWdlIiwiUmV0cm8gQm93bCBDb2xsZWdlIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvcmV0cm8tYm93bC1jb2xsZWdlL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJzbWFzaEthcnRzIiwiU21hc2ggS2FydHMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9zbWFzaC1rYXJ0cy9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJzYXZldGhlRG9nZSIsIlNhdmUgVGhlIERvZ2UiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9zYXZlLXRoZS1kb2dlL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJtaW5lU3dlZXBlciIsIk1pbmVzd2VlcGVyIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvbWluZXN3ZWVwZXIvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJjcmF6eWNhdHRsZVRocmVlZGVlIiwiQ3JhenkgQ2F0dGxlIDNEIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvY3JhenktY2F0dGxlLTNkL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJnb29nbGVGZXVkIiwiR29vZ2xlIEZldWQiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9nb29nbGUtZmV1ZC9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJzb2xpdGFpcmVHYW1lIiwiU29saXRhaXJlIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvc29saXRhaXJlL2luZGV4Lmh0bWwiLDAsIiJd",
-          "WyJwb2tlckdhbWUiLCJQb2tlciIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3Bva2VyL3Bva2VyLmh0bWwiLDAsIiJd",
-          "WyJibGFja0phY2siLCJCbGFja2phY2siLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9ibGFja2phY2svaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJhc21hbGx3b3JsZEN1cCIsIkEgU21hbGwgV29ybGQgQ3VwIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvYS1zbWFsbC13b3JsZC1jdXAvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJ0ZW5taW51dGVzdW50aWxEYXduIiwiMTAgTWludXRlcyBVbnRpbCBEYXduIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvMTAtbWludXRlcy10aWxsLWRhd24vaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJhc21hbGxXb3JsZGN1cCIsIkEgU21hbGwgV29ybGQgQ3VwIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvYS1zbWFsbC13b3JsZC1jdXAvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJtZXJnZU1lbG9uIiwiTWVyZ2UgTWVsbG9uIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvbWVyZ2UtbWVsb24vaW5kZXguaHRtbCIsMCwiVGFrZXMgYSBMb25nIFRpbWUgVG8gTG9hZCwgQnV0IEl0IFdvcmtzIl0=",
-          "WyJwbGFudHN2c1pvbWJpZXMiLCJQbGFudHMgVlMgWm9tYmllcyIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2ZsYXNoL3B2ei9pbmRleC5odG1sIiwwLCIiXQ==",
-          "WyJyb2NrZXRQdWx0IiwiUm9ja2V0cHVsdCIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3JvY2tldHB1bHQvaW5kZXguaHRtbCIsMCwiIl0=",
-          "WyJndGFUaHJlZSIsIkdUQSIsImh0dHBzOi8vZ3RhdmMuYXJtZGV2LmNuLyIsMCwiIl0="
-        ];
-
-        const buttonsContainer = document.getElementById('buttonsContainer');
-        const entriesById = new Map();
-
-        function decodeEntry(b64) {
-          const bin = atob(b64);
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          return JSON.parse(new TextDecoder().decode(bytes));
-        }
+        const urls = {
+          vex6: "https://script.google.com/macros/s/AKfycbzi5I00V5E4UoWKNwYMpazWyXDs1J4m0hui0937lFzMRKs31QGZ3rcUHRroAt13wmc9tw/exec",
+          slowRoads: "https://script.google.com/macros/s/AKfycbzqDA2SnuVZ3DRelxxbUxSV9Z1RJz_gQfDRx06WUpgppWgrdDEErtZ1Lev9O6j2w9ioBQ/exec",
+          clusterTrucks: "https://script.google.com/macros/s/AKfycbw6e8fflbfydV7kom5id09nKaM6ix0hLlXHbs3XHOnxzrndUgPtHUHENrwKomI2Hpk3/exec",
+          motoX3M: "https://script.google.com/macros/s/AKfycbw7_zG02ZMXnPSdwCx0CcmN8eX_0Bk3715TSP-Eglb1DyVhp7RxShuXq4qJ8Q2s7cnW/exec",
+          snowRider3D: "https://script.google.com/macros/s/AKfycbw5Z-Ryg_JfIIDYH7pzzPKXlr2tN0HCw-tT_ZvxBGDPsDDY41ewPVneVeLzelfpnBab/exec",
+          happyWheels: "https://script.google.com/macros/s/AKfycbyfMPVIGx6dJPrYKeE9e4Erj949-dH28pWVRjdV1vgnoylpBV8af03JNLoz2MwAIBLECg/exec",
+          cookieClicker: "https://script.google.com/macros/s/AKfycbxGM35J29NkO-2LYjxWj_cA9IUaaXypkUy-LqXyLRbGTz0R6lXmAEapz1STN1jlTIRavw/exec",
+          driftHunters: "https://script.google.com/macros/s/AKfycbw8iHPqdVFEzquUYbNxFVAu1Tw4Nri5SWMRLdP_c7a84vCOHVG7YUWuhjSVptg1SVHr/exec",
+          onlineChatrooms: "https://nodecrypt.runnertagvr.workers.dev/",
+          clickSpeedTest: "https://www.rapidtables.com/tools/click-test.html",
+          superMarioSixtyfour: "https://notan127.github.io/SM64-PC-Port-WebGL/",
+          twentyFourtyEight: "https://juegosgratispuntocom.github.io/games/html5/2048/index.html",
+          onevOneLol: "https://juegosgratispuntocom.github.io/games/html5/1v1.lol/index.html",
+          amongUs: "https://juegosgratispuntocom.github.io/games/html5/among-us/index.html",
+          baldisBasics: "https://juegosgratispuntocom.github.io/games/html5/baldis-basics/index.html",
+          bitLife: "https://juegosgratispuntocom.github.io/games/html5/bitlife/index.html",
+          chromeDino: "https://juegosgratispuntocom.github.io/games/html5/chrome-dino/index.html",
+          driftBoss: "https://juegosgratispuntocom.github.io/games/html5/drift-boss/index.html",
+          flappyBird: "https://juegosgratispuntocom.github.io/games/html5/flappy-bird/index.html",
+          geometryDash: "https://juegosgratispuntocom.github.io/games/html5/geodash/index.html",
+          geometryDashSubzero: "https://juegosgratispuntocom.github.io/games/html5/geodash-subzero/index.html",
+          googleSnake: "https://juegosgratispuntocom.github.io/games/html5/google-snake/index.html",
+          minecraftWeb: "https://juegosgratispuntocom.github.io/games/html5/minecraft-1.5.2/index.html",
+          slopeOne: "https://juegosgratispuntocom.github.io/games/html5/slope/index.html",
+          stackGame: "https://juegosgratispuntocom.github.io/games/html5/stack/index.html",
+          fiveNights: "https://juegosgratispuntocom.github.io/games/html5/fnaf-2/index.html",
+          templeRun: "https://juegosgratispuntocom.github.io/games/html5/temple-run-2/index.html",
+          tunnelRush: "https://juegosgratispuntocom.github.io/games/html5/tunnel-rush/index.html",
+          memoryGame: "https://memory-gameeee.netlify.app/",
+          coreBall: "https://juegosgratispuntocom.github.io/games/html5/core-ball/index.html",
+          runThree: "https://juegosgratispuntocom.github.io/games/flash/run-3/index.html",
+          fruitNinja: "https://juegosgratispuntocom.github.io/games/html5/fruit-ninja/index.html",
+          raftwarsTwo: "https://juegosgratispuntocom.github.io/games/flash/raft-wars-2/index.html",
+          timeShooter: "https://krutansh123.github.io/kk-games-beta/timeshooter3.html",
+          stickDuel: "https://krutansh123.github.io/kk-games-beta/stickdual.html",
+          rooftopSnipers: "https://juegosgratispuntocom.github.io/games/html5/rooftop-snipers/index.html",
+          tubeJumpers: "https://juegosgratispuntocom.github.io/games/html5/tube-jumpers/index.html",
+          gravityGuy: "https://juegosgratispuntocom.github.io/games/flash/gravity-guy/index.html",
+          doodleJump: "https://juegosgratispuntocom.github.io/games/html5/doodle-jump/index.html",
+          monkeyMart: "https://juegosgratispuntocom.github.io/games/html5/monkeymart/index.html",
+          deathRun: "https://juegosgratispuntocom.github.io/games/html5/death-run-3d/index.html",
+          normalTetris: "https://juegosgratispuntocom.github.io/games/html5/twitch-tetris/index.html",
+          sandTetris: "https://juegosgratispuntocom.github.io/games/html5/sandtrix/index.html",
+          duckLife: "https://juegosgratispuntocom.github.io/games/flash/duck-life/index.html",
+          madalinstuntcarsOne: "https://juegosgratispuntocom.github.io/games/html5/madalin-stunt-cars-2/index.html",
+          madalinstuntcarsOnline: "https://juegosgratispuntocom.github.io/games/html5/madalin-stunt-cars-3/index.html",
+          fireboyandwaterGirl: "https://juegosgratispuntocom.github.io/games/html5/fireboy-and-watergirl-1/index.html",
+          pacMan: "https://juegosgratispuntocom.github.io/games/html5/pacman/index.html",
+          tomboftheMask: "https://juegosgratispuntocom.github.io/games/html5/totm/index.html",
+          crossyRoad: "https://juegosgratispuntocom.github.io/games/html5/crossy-road/index.html",
+          bobtheRobber: "https://juegosgratispuntocom.github.io/games/html5/bob-the-robber-2/index.html",
+          doomGame: "https://juegosgratispuntocom.github.io/games/html5/doom/index.html",
+          towercrashthreeDee: "https://juegosgratispuntocom.github.io/games/html5/tower-crash-3d/index.html",
+          pouGame: "https://juegosgratispuntocom.github.io/games/html5/pou/index.html",
+          mergeroundRacers: "https://juegosgratispuntocom.github.io/games/html5/merge-round-racers/index.html",
+          xx142b2Exe: "https://juegosgratispuntocom.github.io/games/html5/xx142-b2.exe/index.html",
+          roadBlocks: "https://juegosgratispuntocom.github.io/games/html5/roadblocks/index.html",
+          stickmanHook: "https://juegosgratispuntocom.github.io/games/html5/stickman-hook/index.html",
+          tinyFishing: "https://juegosgratispuntocom.github.io/games/html5/tiny-fishing/index.html",
+          wedoProxy: "https://pastebin.com/raw/wTYHhAcy",
+          wifiPass: "https://pastebin.com/raw/rnXUaAVr",
+          subwaySurfers: "https://juegosgratispuntocom.github.io/games/html5/subway-surfers-unity/miami.html",
+          tanukiSunset: "https://juegosgratispuntocom.github.io/games/html5/tanuki-sunset/index.html",
+          nzPort: "https://juegosgratispuntocom.github.io/games/html5/nzp/index.html",
+          circleSurvivor: "https://juegosgratispuntocom.github.io/games/html5/circl-survivor/index.html",
+          earntoDie: "https://juegosgratispuntocom.github.io/games/html5/earn-to-die-2/index.html",
+          bloonsTd: "https://juegosgratispuntocom.github.io/games/flash/bloons-td-4/index.html",
+          vampireSurvivors: "https://juegosgratispuntocom.github.io/games/html5/vampire-survivors/index.html",
+          idleRestaurants: "https://juegosgratispuntocom.github.io/games/html5/idle-restaurants/index.html",
+          thisSite: "https://cldbypazz.github.io/",
+          getawayShootout: "https://juegosgratispuntocom.github.io/games/html5/getaway-shootout/index.html",
+          retroBowl: "https://juegosgratispuntocom.github.io/games/html5/retro-bowl/index.html",
+          smashKarts: "https://juegosgratispuntocom.github.io/games/html5/smash-karts/index.html",
+          savetheDoge: "https://juegosgratispuntocom.github.io/games/html5/save-the-doge/index.html",
+          mineSweeper: "https://juegosgratispuntocom.github.io/games/html5/minesweeper/index.html",
+          crazycattleThreedee: "https://juegosgratispuntocom.github.io/games/html5/crazy-cattle-3d/index.html",
+          googleFeud: "https://juegosgratispuntocom.github.io/games/html5/google-feud/index.html",
+          solitaireGame: "https://juegosgratispuntocom.github.io/games/html5/solitaire/index.html",
+          pokerGame: "https://juegosgratispuntocom.github.io/games/html5/poker/poker.html",
+          blackJack: "https://juegosgratispuntocom.github.io/games/html5/blackjack/index.html",
+          asmallworldCup: "https://juegosgratispuntocom.github.io/games/html5/a-small-world-cup/index.html",
+          tenminutesuntilDawn: "https://juegosgratispuntocom.github.io/games/html5/10-minutes-till-dawn/index.html",
+          windowsXp: "https://win32.run/",
+          geminiMethod: "https://pastebin.com/raw/7Y5waWm5",
+          retroBowlcollage: "https://juegosgratispuntocom.github.io/games/html5/retro-bowl-college/index.html",
+          asmallWorldcup: "https://juegosgratispuntocom.github.io/games/html5/a-small-world-cup/index.html",
+          mergeMelon: "https://juegosgratispuntocom.github.io/games/html5/merge-melon/index.html",
+          plantsvsZombies: "https://juegosgratispuntocom.github.io/games/flash/pvz/index.html",
+          rocketPult: "https://juegosgratispuntocom.github.io/games/html5/rocketpult/index.html",
+          gameSubmissions: "https://forms.gle/YoP19P9T24chC4zv9",
+          gtaThree: "https://gtavc.armdev.cn/"
+        };
 
         function openGameInNewTab(url, message="") {
           const win = window.open("about:blank", "_blank");
@@ -261,31 +342,97 @@
           if(message) win.alert(message);
         }
 
-        ENCODED_ENTRIES.forEach((encoded) => {
-          try {
-            const [id, title, url, directFlag, tip] = decodeEntry(encoded);
-            entriesById.set(id, { url, directFlag: Boolean(directFlag), tip: tip || "" });
-            const btn = document.createElement('button');
-            btn.id = id;
-            btn.className = 'game-button';
-            btn.textContent = title;
-            buttonsContainer.appendChild(btn);
-          } catch (e) {
-            console.warn("Skipped malformed entry:", e);
-          }
-        });
-
-        buttonsContainer.addEventListener('click', (e) => {
-          const btn = e.target.closest('.game-button');
-          if (!btn) return;
-          const entry = entriesById.get(btn.id);
-          if (!entry || !entry.url) return;
-          if (entry.directFlag) {
-            window.open(entry.url, '_blank', entry.tip || undefined);
-          } else {
-            openGameInNewTab(entry.url, entry.tip);
-          }
-        });
+        document.getElementById('vex6Button').onclick = () => openGameInNewTab(urls.vex6);
+        document.getElementById('slowRoadsButton').onclick = () => openGameInNewTab(urls.slowRoads);
+        document.getElementById('clusterTrucksButton').onclick = () => openGameInNewTab(urls.clusterTrucks);
+        document.getElementById('motoX3MButton').onclick = () => openGameInNewTab(urls.motoX3M);
+        document.getElementById('snowRider3DButton').onclick = () => openGameInNewTab(urls.snowRider3D);
+        document.getElementById('happyWheelsButton').onclick = () => openGameInNewTab(urls.happyWheels);
+        document.getElementById('cookieClickerButton').onclick = () => openGameInNewTab(urls.cookieClicker);
+        document.getElementById('driftHuntersButton').onclick = () => openGameInNewTab(urls.driftHunters);
+        document.getElementById('onlineChatroomsButton').onclick = () => openGameInNewTab(urls.onlineChatrooms, "JOIN THE BYPAZZ CHAT ROOM! \n\nNode Name: BYPAZZ \nNode Password: bypazz");
+        document.getElementById('clickSpeedTest').onclick = () => window.open(urls.clickSpeedTest, '_blank');
+        document.getElementById('superMarioSixtyfour').onclick = () => openGameInNewTab(urls.superMarioSixtyfour);
+        document.getElementById('twentyFourtyEight').onclick = () => openGameInNewTab(urls.twentyFourtyEight);
+        document.getElementById('onevOneLol').onclick = () => openGameInNewTab(urls.onevOneLol);
+        document.getElementById('amongUs').onclick = () => openGameInNewTab(urls.amongUs);
+        document.getElementById('baldisBasics').onclick = () => openGameInNewTab(urls.baldisBasics);
+        document.getElementById('bitLife').onclick = () => openGameInNewTab(urls.bitLife);
+        document.getElementById('chromeDino').onclick = () => openGameInNewTab(urls.chromeDino, "Press The Dino With Your Finger (Using Touchscreen) If It Doesnt Work With Your Mouse To Start!");
+        document.getElementById('driftBoss').onclick = () => openGameInNewTab(urls.driftBoss);
+        document.getElementById('flappyBird').onclick = () => openGameInNewTab(urls.flappyBird);
+        document.getElementById('geometryDash').onclick = () => openGameInNewTab(urls.geometryDash);
+        document.getElementById('geometryDashSubzero').onclick = () => openGameInNewTab(urls.geometryDashSubzero);
+        document.getElementById('googleSnake').onclick = () => openGameInNewTab(urls.googleSnake);
+        document.getElementById('minecraftWeb').onclick = () => openGameInNewTab(urls.minecraftWeb);
+        document.getElementById('slopeOne').onclick = () => openGameInNewTab(urls.slopeOne);
+        document.getElementById('stackGame').onclick = () => openGameInNewTab(urls.stackGame);
+        document.getElementById('fiveNights').onclick = () => openGameInNewTab(urls.fiveNights);
+        document.getElementById('templeRun').onclick = () => openGameInNewTab(urls.templeRun);
+        document.getElementById('tunnelRush').onclick = () => openGameInNewTab(urls.tunnelRush);
+        document.getElementById('memoryGame').onclick = () => openGameInNewTab(urls.memoryGame);
+        document.getElementById('coreBall').onclick = () => openGameInNewTab(urls.coreBall);
+        document.getElementById('runThree').onclick = () => openGameInNewTab(urls.runThree);
+        document.getElementById('fruitNinja').onclick = () => openGameInNewTab(urls.fruitNinja);
+        document.getElementById('raftwarsTwo').onclick = () => openGameInNewTab(urls.raftwarsTwo);
+        document.getElementById('timeShooter').onclick = () => openGameInNewTab(urls.timeShooter);
+        document.getElementById('stickDuel').onclick = () => openGameInNewTab(urls.stickDuel);
+        document.getElementById('rooftopSnipers').onclick = () => openGameInNewTab(urls.rooftopSnipers);
+        document.getElementById('tubeJumpers').onclick = () => openGameInNewTab(urls.tubeJumpers);
+        document.getElementById('gravityGuy').onclick = () => openGameInNewTab(urls.gravityGuy);
+        document.getElementById('doodleJump').onclick = () => openGameInNewTab(urls.doodleJump);
+        document.getElementById('monkeyMart').onclick = () => openGameInNewTab(urls.monkeyMart);
+        document.getElementById('deathRun').onclick = () => openGameInNewTab(urls.deathRun);
+        document.getElementById('normalTetris').onclick = () => openGameInNewTab(urls.normalTetris);
+        document.getElementById('sandTetris').onclick = () => openGameInNewTab(urls.sandTetris);
+        document.getElementById('duckLife').onclick = () => openGameInNewTab(urls.duckLife);
+        document.getElementById('madalinstuntcarsOne').onclick = () => openGameInNewTab(urls.madalinstuntcarsOne);
+        document.getElementById('madalinstuntcarsOnline').onclick = () => openGameInNewTab(urls.madalinstuntcarsOnline);
+        document.getElementById('fireboyandwaterGirl').onclick = () => openGameInNewTab(urls.fireboyandwaterGirl);
+        document.getElementById('pacMan').onclick = () => openGameInNewTab(urls.pacMan);
+        document.getElementById('tomboftheMask').onclick = () => openGameInNewTab(urls.tomboftheMask);
+        document.getElementById('crossyRoad').onclick = () => openGameInNewTab(urls.crossyRoad);
+        document.getElementById('bobtheRobber').onclick = () => openGameInNewTab(urls.bobtheRobber);
+        document.getElementById('towercrashthreeDee').onclick = () => openGameInNewTab(urls.towercrashthreeDee, "Touch Screen Only!");
+        document.getElementById('pouGame').onclick = () => openGameInNewTab(urls.pouGame);
+        document.getElementById('mergeroundRacers').onclick = () => openGameInNewTab(urls.mergeroundRacers);
+        document.getElementById('xx142b2Exe').onclick = () => openGameInNewTab(urls.xx142b2Exe);
+        document.getElementById('roadBlocks').onclick = () => openGameInNewTab(urls.roadBlocks);
+        document.getElementById('stickmanHook').onclick = () => openGameInNewTab(urls.stickmanHook);
+        document.getElementById('tinyFishing').onclick = () => openGameInNewTab(urls.tinyFishing);
+        document.getElementById('wedoProxy').onclick = () => window.open(urls.wedoProxy, '_blank', "Follow The Instructions On The Page!");
+        document.getElementById('wifiPass').onclick = () => window.open(urls.wifiPass, '_blank', "THIS IS SIMPLY CREATED ONLY FOR USERS TO BE ABLE TO CONNECT TO OTHER WPS WIFI NETWORKS IF THEY NEED TO!");
+        document.getElementById('doomGame').onclick = () => openGameInNewTab(urls.doomGame);
+        document.getElementById('subwaySurfers').onclick = () => openGameInNewTab(urls.subwaySurfers);
+        document.getElementById('tanukiSunset').onclick = () => openGameInNewTab(urls.tanukiSunset);
+        document.getElementById('nzPort').onclick = () => openGameInNewTab(urls.nzPort);
+        document.getElementById('circleSurvivor').onclick = () => openGameInNewTab(urls.circleSurvivor);
+        document.getElementById('earntoDie').onclick = () => openGameInNewTab(urls.earntoDie);
+        document.getElementById('bloonsTd').onclick = () => openGameInNewTab(urls.bloonsTd);
+        document.getElementById('vampireSurvivors').onclick = () => openGameInNewTab(urls.vampireSurvivors);
+        document.getElementById('idleRestaurants').onclick = () => openGameInNewTab(urls.idleRestaurants);
+        document.getElementById('thisSite').onclick = () => openGameInNewTab(urls.thisSite);
+        document.getElementById('getawayShootout').onclick = () => openGameInNewTab(urls.getawayShootout);
+        document.getElementById('retroBowl').onclick = () => openGameInNewTab(urls.retroBowl);
+        document.getElementById('smashKarts').onclick = () => openGameInNewTab(urls.smashKarts);
+        document.getElementById('savetheDoge').onclick = () => openGameInNewTab(urls.savetheDoge);
+        document.getElementById('mineSweeper').onclick = () => openGameInNewTab(urls.mineSweeper);
+        document.getElementById('crazycattleThreedee').onclick = () => openGameInNewTab(urls.crazycattleThreedee);
+        document.getElementById('googleFeud').onclick = () => openGameInNewTab(urls.googleFeud);
+        document.getElementById('solitaireGame').onclick = () => openGameInNewTab(urls.solitaireGame);
+        document.getElementById('pokerGame').onclick = () => openGameInNewTab(urls.pokerGame);
+        document.getElementById('blackJack').onclick = () => openGameInNewTab(urls.blackJack);
+        document.getElementById('asmallworldCup').onclick = () => openGameInNewTab(urls.asmallworldCup);
+        document.getElementById('tenminutesuntilDawn').onclick = () => openGameInNewTab(urls.tenminutesuntilDawn);
+        document.getElementById('windowsXp').onclick = () => openGameInNewTab(urls.windowsXp, "Websites will still be blocked on here on internet explorer because it uses your devices browser instead of its own, also that makes it so some websites wont work.\n But this actually runs real windows xp and everything works.");
+        document.getElementById('geminiMethod').onclick = () => window.open(urls.geminiMethod, '_blank', "Follow The Instructions On The Page");
+        document.getElementById('retroBowlcollage').onclick = () => openGameInNewTab(urls.retroBowlcollage);
+        document.getElementById('asmallWorldcup').onclick = () => openGameInNewTab(urls.asmallWorldcup);
+        document.getElementById('mergeMelon').onclick = () => openGameInNewTab(urls.mergeMelon, "Takes a Long Time To Load, But It Works");
+        document.getElementById('plantsvsZombies').onclick = () => openGameInNewTab(urls.plantsvsZombies);
+        document.getElementById('rocketPult').onclick = () => openGameInNewTab(urls.rocketPult);
+        document.getElementById('gameSubmissions').onclick = () => openGameInNewTab(urls.gameSubmissions);
+        document.getElementById('gtaThree').onclick = () => openGameInNewTab(urls.gtaThree);
 
         // -- VERSION CHECKER SCRIPT --
         const CURRENT_VERSION = "90"; // VERSION
