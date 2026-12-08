@@ -1,1 +1,455 @@
-hello world
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>byz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/icon/bpzicon.png" />
+    <style>
+      html, body {
+        margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden; overflow-y: auto;
+        font-family: 'Roboto Mono', monospace;
+        background: linear-gradient(0deg, #1a1a1a, #000);
+        animation: backgroundFade 5s infinite alternate ease-in-out; 
+      }
+      @keyframes backgroundFade {
+        0%, 15% { background: #1a1a1a; }
+        90%, 100% { background: #000; }
+      }
+      .splash {
+        position: fixed; top:0; left:0; width:100vw; height:100vh;
+        background-color: rgba(0,0,0,0.85); color: white; display: flex;
+        flex-direction: column; justify-content: center; align-items: center;
+        z-index: 999; cursor: pointer; transition: all 1s ease;
+      }
+      .splash.fade { transform: scale(1.5); opacity: 0; }
+      .splash h1 { font-size: 64px; font-weight: bold; margin:0; }
+      .splash p { font-size: 24px; margin-top: 20px; opacity: 0; transition: opacity 1s ease; }
+      .splash.showHint p { opacity: 1; }
+      
+      .simple-update {
+        position: absolute;
+        top: 15px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: white;
+        font-size: 16px;
+        z-index: 998;
+        pointer-events: none;
+      }
+
+      .game-button {
+        background-color: black; color: white; border: 1px solid red;
+        font-size: 26px; width: 100%; cursor: pointer; border-radius: 10px;
+        margin: 10px 0; max-width: 600px; display: block;
+      }
+      center { margin-top: 70px; margin-bottom: 80px; }
+      
+      #globalBanner {
+        position: fixed; top: 0; left: 0; width: 100%;
+        background-color: #ff0000; color: white; text-align: center;
+        padding: 15px; font-weight: bold; font-size: 20px; z-index: 99999;
+        display: none; box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+      }
+      #adminLockBtn {
+        position: fixed; bottom: 15px; right: 15px;
+        width: 40px; height: 40px; border-radius: 50%;
+        background-color: rgba(255,255,255,0.1); border: none;
+        font-size: 20px; cursor: pointer; z-index: 9999;
+        display: flex; align-items: center; justify-content: center;
+        opacity: 0.3; transition: opacity 0.2s;
+      }
+      #adminLockBtn:hover { opacity: 1; }
+      #adminToggleBtn {
+        position: fixed; bottom: 15px; right: 15px; padding: 10px 20px;
+        background-color: #000; color: #fff; border: 1px solid red;
+        border-radius: 8px; cursor: pointer; z-index: 9999; display: none;
+        font-family: 'Roboto Mono', monospace;
+      }
+      #adminOverlay {
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        background-color: rgba(0,0,0,0.9); z-index: 99999;
+        display: none; justify-content: center; align-items: center;
+      }
+      .admin-modal {
+        background-color: #111; border: 1px solid red; border-radius: 12px;
+        padding: 30px; width: 90%; max-width: 400px; text-align: center; color: white;
+      }
+      .admin-modal input {
+        width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 6px;
+        border: none; box-sizing: border-box; font-family: 'Roboto Mono', monospace;
+      }
+      .admin-modal button {
+        width: 100%; padding: 12px; cursor: pointer; background-color: red;
+        color: white; border: none; border-radius: 6px; font-weight: bold;
+        margin-bottom: 10px; font-family: 'Roboto Mono', monospace; font-size: 16px;
+      }
+      .admin-modal .cancel-btn { background-color: transparent; border: 1px solid #555; color: #aaa; }
+      
+      #liveTracker {
+        position: fixed;
+        bottom: 15px;
+        left: 15px;
+        color: #ff0000;
+        font-size: 14px;
+        font-family: 'Roboto Mono', monospace;
+        z-index: 998; 
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="globalBanner"></div>
+
+    <div class="splash" id="splashScreen">
+      <h1>byz</h1>
+      <p id="splashHint">Click Your Screen To Continue</p>
+    </div>
+    
+    <div class="simple-update" id="updateLogger"> 
+      <strong>•</strong> <strong>Update v91: </strong>Added GTA And Fixed a Few Things<strong> •</strong> 
+    </div>
+    
+    <div id="liveTracker">
+       Live Users: <span id="userCount">0</span>
+    </div>
+
+    <center id="buttonsContainer"></center>
+    
+    <button id="adminToggleBtn">Open Panel</button> // add back neonAscend - add back artificialIntelegence - add back windowsEmulatorButton
+
+    <div id="adminOverlay">
+      <div class="admin-modal">
+        <div id="adminPromptDiv">
+          <h2>Admin Access</h2>
+          <input type="password" id="adminPasswordInput" placeholder="Enter Password..." />
+          <button id="verifyBtn">Verify</button>
+          <button class="cancel-btn" id="cancelPromptBtn">Cancel</button>
+        </div>
+        <div id="adminPanelDiv" style="display: none;">
+          <h2>Broadcast Message</h2>
+          <input type="text" id="adminMessageInput" placeholder="Type global message..." />
+          <button id="sendBroadcastBtn">Send to Everyone</button>
+          <button class="cancel-btn" id="closePanelBtn">Hide Panel</button>
+          <p id="adminStatus" style="color: #aaa; margin-top: 10px;"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+        const splash = document.getElementById('splashScreen');
+        setTimeout(() => splash.classList.add('showHint'), 1000);
+        splash.addEventListener('click', () => {
+          splash.classList.add('fade');
+          setTimeout(() => splash.style.display = 'none', 1000);
+        });
+
+        // Base64-encoded JSON array of [id, title, url, directFlag, tip]
+        const ENCODED_ENTRIES = [
+          "WyJnYW1lU3VibWlzc2lvbnMiLCJSRVFVRVNUIEEgR0FNRSBUTyBCRSBBRERFRCEiLCJodHRwczovL2Zvcm1zLmdsZS9Zb1AxOVA5VDI0Y2hDNHp2OSIsMCwiIl0=",
+          "WyJ0aGlzU2l0ZSIsImFib3V0OmJsYW5rIiwiaHR0cHM6Ly9jbGRieXBhenouZ2l0aHViLmlvLyIsMCwiIl0=",
+          "WyJvbmxpbmVDaGF0cm9vbXNCdXR0b24iLCJPbmxpbmUgQ2hhdCIsImh0dHBzOi8vbm9kZWNyeXB0LnJ1bm5lcnRhZ3ZyLndvcmtlcnMuZGV2LyIsMCwiSk9JTiBUSEUgQllQQVpaIENIQVQgUk9PTSEgXG5cbk5vZGUgTmFtZTogQllQQVpaIFxuTm9kZSBQYXNzd29yZDogYnlwYXp6Il0=",
+          "WyJ3aW5kb3dzWHAiLCJXaW5kb3dzIFhQIiwiaHR0cHM6Ly93aW4zMi5ydW4vIiwwLCJXZWJzaXRlcyB3aWxsIHN0aWxsIGJlIGJsb2NrZWQgb24gaGVyZSBvbiBpbnRlcm5ldCBleHBsb3JlciBiZWNhdXNlIGl0IHVzZXMgeW91ciBkZXZpY2VzIGJyb3dzZXIgaW5zdGVhZCBvZiBpdHMgb3duLCBhbHNvIHRoYXQgbWFrZXMgaXQgc28gc29tZSB3ZWJzaXRlcyB3b250IHdvcmsuXG4gQnV0IHRoaXMgYWN0dWFsbHkgcnVucyByZWFsIHdpbmRvd3MgeHAgYW5kIGV2ZXJ5dGhpbmcgd29ya3MuIl0=",
+          "WyJ3ZWRvUHJveHkiLCJXZURvIFByb3h5IiwiaHR0cHM6Ly9wYXN0ZWJpbi5jb20vcmF3L3dUWUhoQWN5IiwxLCJGb2xsb3cgVGhlIEluc3RydWN0aW9ucyBPbiBUaGUgUGFnZSEiXQ==",
+          "WyJ3aWZpUGFzcyIsIldpZmkgUGFzc3dvcmRzIiwiaHR0cHM6Ly9wYXN0ZWJpbi5jb20vcmF3L3JuWFVhQVZyIiwxLCJUSElTIElTIFNJTVBMWSBDUkVBVEVEIE9OTFkgRk9SIFVTRVJTIFRPIEJFIEFCTEUgVE8gQ09OTkVDVCBUTyBPVEhFUiBXUFMgV0lGSSBORVRXT1JLUyBJRiBUSEVZIE5FRUQgVE8hIl0=",
+          "WyJnZW1pbmlNZXRob2QiLCJHZW1pbmkgVW5ibG9jayBNZXRob2QiLCJodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvN1k1d2FXbTUiLDEsIkZvbGxvdyBUaGUgSW5zdHJ1Y3Rpb25zIE9uIFRoZSBQYWdlIl0=",
+          "WyJ2ZXg2QnV0dG9uIiwiVmV4IDYiLCJodHRwczovL3NjcmlwdC5nb29nbGUuY29tL21hY3Jvcy9zL0FLZnljYnppNUkwMFY1RTRVb1dLTndZTXBheld5WERzMUo0bTBodWkwOTM3bEZ6TVJLczMxUUdaM3JjVUhScm9BdDEzd21jOXR3L2V4ZWMiLDAsIiJd",
+          "WyJzbG93Um9hZHNCdXR0b24iLCJTbG93LlJvYWRzIiwiaHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6cURBMlNudVZaM0RSZWx4eGJVeFNWOVoxUkp6X2dRZkRSeDA2V1VwZ3BwV2dyZERFRXJ0WjFMZXY5TzZqMnc5aW9CUS9leGVjIiwwLCIiXQ==",
+          "WyJjbHVzdGVyVHJ1Y2tzQnV0dG9uIiwiQ2x1c3RlciBUcnVja3MiLCJodHRwczovL3NjcmlwdC5nb29nbGUuY29tL21hY3Jvcy9zL0FLZnljYnc2ZThmZmxiZnlkVjdrb201aWQwOW5LYU02aXgwaExsWEhiczNYSE9ueHpybmRVZ1B0SFVIRU5yd0tvbUkySHBrMy9leGVjIiwwLCIiXQ==",
+          "WyJtb3RvWDNNQnV0dG9uIiwiTW90by5YM00iLCJodHRwczovL3NjcmlwdC5nb29nbGUuY29tL21hY3Jvcy9zL0FLZnljYnc3X3pHMDJaTVhuUFNkd0N4MENjbU44ZVhfMEJrMzcxNVRTUC1FZ2xiMUR5VmhwN1J4U2h1WHE0cUo4UTJzN2NuVy9leGVjIiwwLCIiXQ==",
+          "WyJzbm93UmlkZXIzREJ1dHRvbiIsIlNub3cgUmlkZXIgM0QiLCJodHRwczovL3NjcmlwdC5nb29nbGUuY29tL21hY3Jvcy9zL0FLZnljYnc1Wi1SeWdfSmZJSURZSDdwenpQS1hscjJ0TjBIQ3ctdFRfWnZ4QkdEUHNERFk0MWV3UFZuZVZlTHplbGZwbkJhYi9leGVjIiwwLCIiXQ==",
+          "WyJoYXBweVdoZWVsc0J1dHRvbiIsIkhhcHB5IFdoZWVscyIsImh0dHBzOi8vc2NyaXB0Lmdvb2dsZS5jb20vbWFjcm9zL3MvQUtmeWNieWZNUFZJR3g2ZEpQcllLZUU5ZTRFcmo5NDktZEgyOHBXVlJqZFYxdmdub3lscEJWOGFmMDNKTkxvejJNd0FJQkxFQ2cvZXhlYyIsMCwiIl0=",
+          "WyJjb29raWVDbGlja2VyQnV0dG9uIiwiQ29va2llIENsaWNrZXIiLCJodHRwczovL3NjcmlwdC5nb29nbGUuY29tL21hY3Jvcy9zL0FLZnljYnhHTTM1SjI5TmtPLTJMWWp4V2pfY0E5SVVhYVh5cGtVeS1McVh5TFJiR1R6MFI2bFhtQUVhcHoxU1ROMWpsVElSYXZ3L2V4ZWMiLDAsIiJd",
+          "WyJkcmlmdEh1bnRlcnNCdXR0b24iLCJEcmlmdCBIdW50ZXJzIiwiaHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J3OGlIUHFkVkZFenF1VVliTnhGVkF1MVR3NE5yaTVTV01STGRQX2M3YTg0dkNPSFZHN1lVV3VoalNWcHRnMVNWSHIvZXhlYyIsMCwiIl0=",
+          "WyJjbGlja1NwZWVkVGVzdCIsIkNsaWNrIFNwZWVkIFRlc3QiLCJodHRwczovL3d3dy5yYXBpZHRhYmxlcy5jb20vdG9vbHMvY2xpY2stdGVzdC5odG1sIiwxLCIiXQ==",
+          "WyJzdXBlck1hcmlvU2l4dHlmb3VyIiwiU3VwZXIgTWFyaW8gNjQiLCJodHRwczovL25vdGFuMTI3LmdpdGh1Yi5pby9TTTY0LVBDLVBvcnQtV2ViR0wvIiwwLCIiXQ==",
+          "WyJ0d2VudHlGb3VydHlFaWdodCIsIjIwNDgiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS8yMDQ4L2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJvbmV2T25lTG9sIiwiMXYxIExvbCIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1LzF2MS5sb2wvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJhbW9uZ1VzIiwiQW1vbmcgVXMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9hbW9uZy11cy9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJiYWxkaXNCYXNpY3MiLCJCYWxkaXMgQmFzaWNzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvYmFsZGlzLWJhc2ljcy9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJiaXRMaWZlIiwiQml0TGlmZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2JpdGxpZmUvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJjaHJvbWVEaW5vIiwiQ2hyb21lIERpbm8iLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9jaHJvbWUtZGluby9pbmRleC5odG1sIiwwLCJQcmVzcyBUaGUgRGlubyBXaXRoIFlvdXIgRmluZ2VyIChVc2luZyBUb3VjaHNjcmVlbikgSWYgSXQgRG9lc250IFdvcmsgV2l0aCBZb3VyIE1vdXNlIFRvIFN0YXJ0ISJd",
+          "WyJkcmlmdEJvc3MiLCJEcmlmdCBCb3NzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvZHJpZnQtYm9zcy9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJmbGFwcHlCaXJkIiwiRmxhcHB5IEJpcmQiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9mbGFwcHktYmlyZC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJnZW9tZXRyeURhc2giLCJHZW9tZXRyeSBEYXNoIExpdGUiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9nZW9kYXNoL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJnZW9tZXRyeURhc2hTdWJ6ZXJvIiwiR2VvbWV0cnkgRGFzaCBTdWJ6ZXJvIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvZ2VvZGFzaC1zdWJ6ZXJvL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJnb29nbGVTbmFrZSIsIkdvb2dsZSBTbmFrZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2dvb2dsZS1zbmFrZS9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJtaW5lY3JhZnRXZWIiLCJNaW5lY3JhZnQiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9taW5lY3JhZnQtMS41LjIvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJzbG9wZU9uZSIsIlNsb3BlIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvc2xvcGUvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJzdGFja0dhbWUiLCJTdGFjayIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3N0YWNrL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJmaXZlTmlnaHRzIiwiRk5BRiIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2ZuYWYtMi9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJ0ZW1wbGVSdW4iLCJUZW1wbGUgUnVuIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvdGVtcGxlLXJ1bi0yL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJ0dW5uZWxSdXNoIiwiVHVubmVsIFJ1c2giLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS90dW5uZWwtcnVzaC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJtZW1vcnlHYW1lIiwiTWVtb3J5IEdhbWUiLCJodHRwczovL21lbW9yeS1nYW1lZWVlLm5ldGxpZnkuYXBwLyIsMCwiIl0=",
+          "WyJjb3JlQmFsbCIsIkNvcmUgQmFsbCIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2NvcmUtYmFsbC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJydW5UaHJlZSIsIlJ1biAzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvZmxhc2gvcnVuLTMvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJmcnVpdE5pbmphIiwiRnJ1aXQgTmluamEiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9mcnVpdC1uaW5qYS9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJyYWZ0d2Fyc1R3byIsIlJhZnQgV2FycyAyIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvZmxhc2gvcmFmdC13YXJzLTIvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJ0aW1lU2hvb3RlciIsIlRpbWUgU2hvb3RlciIsImh0dHBzOi8va3J1dGFuc2gxMjMuZ2l0aHViLmlvL2trLWdhbWVzLWJldGEvdGltZXNob290ZXIzLmh0bWwiLDAsIiJd",
+          "WyJzdGlja0R1ZWwiLCJTdGljayBEdWVsIiwiaHR0cHM6Ly9rcnV0YW5zaDEyMy5naXRodWIuaW8va2stZ2FtZXMtYmV0YS9zdGlja2R1YWwuaHRtbCIsMCwiIl0=",
+          "WyJyb29mdG9wU25pcGVycyIsIlJvb2Z0b3AgU25pcGVycyIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3Jvb2Z0b3Atc25pcGVycy9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJ0dWJlSnVtcGVycyIsIlR1YmUgSnVtcGVycyIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3R1YmUtanVtcGVycy9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJncmF2aXR5R3V5IiwiR3Jhdml0eSBHdXkiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9mbGFzaC9ncmF2aXR5LWd1eS9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJkb29kbGVKdW1wIiwiRG9vZGxlIEp1bXAiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9kb29kbGUtanVtcC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJtb25rZXlNYXJ0IiwiTW9ua2V5IE1hcnQiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9tb25rZXltYXJ0L2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJkZWF0aFJ1biIsIkRlYXRoIFJ1biIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2RlYXRoLXJ1bi0zZC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJub3JtYWxUZXRyaXMiLCJUZXRyaXMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS90d2l0Y2gtdGV0cmlzL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJzYW5kVGV0cmlzIiwiU2FuZCBUZXRyaXMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9zYW5kdHJpeC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJkdWNrTGlmZSIsIkR1Y2sgTGlmZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2ZsYXNoL2R1Y2stbGlmZS9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJtYWRhbGluc3R1bnRjYXJzT25lIiwiTWFkYWxpbiBTdHVudCBDYXJzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvbWFkYWxpbi1zdHVudC1jYXJzLTIvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJtYWRhbGluc3R1bnRjYXJzT25saW5lIiwiTWFkYWxpbiBTdHVudCBDYXJzIE9ubGluZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L21hZGFsaW4tc3R1bnQtY2Fycy0zL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJmaXJlYm95YW5kd2F0ZXJHaXJsIiwiRmlyZWJveSBhbmQgV2F0ZXJnaXJsIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvZmlyZWJveS1hbmQtd2F0ZXJnaXJsLTEvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJwYWNNYW4iLCJQYWMgTWFuIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvcGFjbWFuL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJ0b21ib2Z0aGVNYXNrIiwiVG9tYiBPZiBUaGUgTWFzayIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3RvdG0vaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJjcm9zc3lSb2FkIiwiQ3Jvc3N5IFJvYWQiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9jcm9zc3ktcm9hZC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJib2J0aGVSb2JiZXIiLCJCb2IgVGhlIFJvYmJlciIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2JvYi10aGUtcm9iYmVyLTIvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJkb29tR2FtZSIsIkRvb20iLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9kb29tL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJ0b3dlcmNyYXNodGhyZWVEZWUiLCJUb3dlciBDcmFzaCAzRCIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3Rvd2VyLWNyYXNoLTNkL2luZGV4Lmh0bWwiLDAsIlRvdWNoIFNjcmVlbiBPbmx5ISJd",
+          "WyJwb3VHYW1lIiwiUG91IiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvcG91L2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJtZXJnZXJvdW5kUmFjZXJzIiwiTWVyZ2UgUm91bmQgUmFjZXJzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvbWVyZ2Utcm91bmQtcmFjZXJzL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJ4eDE0MmIyRXhlIiwieHgxNDItYjIuZXhlIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUveHgxNDItYjIuZXhlL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJyb2FkQmxvY2tzIiwiUm9hZCBCbG9ja3MiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9yb2FkYmxvY2tzL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJzdGlja21hbkhvb2siLCJTdGlja21hbiBIb29rIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvc3RpY2ttYW4taG9vay9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJ0aW55RmlzaGluZyIsIlRpbnkgRmlzaGluZyIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3RpbnktZmlzaGluZy9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJzdWJ3YXlTdXJmZXJzIiwiU3Vid2F5IFN1cmZlcnMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9zdWJ3YXktc3VyZmVycy11bml0eS9taWFtaS5odG1sIiwwLCIiXQ==",
+          "WyJ0YW51a2lTdW5zZXQiLCJUYW51a2kgU3Vuc2V0IiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvdGFudWtpLXN1bnNldC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJuelBvcnQiLCJOWiBQb3J0YWJsZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L256cC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJjaXJjbGVTdXJ2aXZvciIsIkNpcmNsZSBTdXJ2aXZvciIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2NpcmNsLXN1cnZpdm9yL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJlYXJudG9EaWUiLCJFYXJuIFRvIERpZSIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L2Vhcm4tdG8tZGllLTIvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJibG9vbnNUZCIsIkJsb29ucyBURCIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2ZsYXNoL2Jsb29ucy10ZC00L2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJ2YW1waXJlU3Vydml2b3JzIiwiVmFtcGlyZSBTdXJ2aXZvcnMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS92YW1waXJlLXN1cnZpdm9ycy9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJpZGxlUmVzdGF1cmFudHMiLCJJZGxlIFJlc3RhdXJhbnRzIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvaWRsZS1yZXN0YXVyYW50cy9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJnZXRhd2F5U2hvb3RvdXQiLCJHZXRhd2F5IFNob290b3V0IiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvZ2V0YXdheS1zaG9vdG91dC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJyZXRyb0Jvd2wiLCJSZXRybyBCb3dsIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvcmV0cm8tYm93bC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJyZXRyb0Jvd2xjb2xsYWdlIiwiUmV0cm8gQm93bCBDb2xsZWdlIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvcmV0cm8tYm93bC1jb2xsZWdlL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJzbWFzaEthcnRzIiwiU21hc2ggS2FydHMiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9zbWFzaC1rYXJ0cy9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJzYXZldGhlRG9nZSIsIlNhdmUgVGhlIERvZ2UiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9zYXZlLXRoZS1kb2dlL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJtaW5lU3dlZXBlciIsIk1pbmVzd2VlcGVyIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvbWluZXN3ZWVwZXIvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJjcmF6eWNhdHRsZVRocmVlZGVlIiwiQ3JhenkgQ2F0dGxlIDNEIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvY3JhenktY2F0dGxlLTNkL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJnb29nbGVGZXVkIiwiR29vZ2xlIEZldWQiLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9nb29nbGUtZmV1ZC9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJzb2xpdGFpcmVHYW1lIiwiU29saXRhaXJlIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvc29saXRhaXJlL2luZGV4Lmh0bWwiLDAsIiJd",
+          "WyJwb2tlckdhbWUiLCJQb2tlciIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3Bva2VyL3Bva2VyLmh0bWwiLDAsIiJd",
+          "WyJibGFja0phY2siLCJCbGFja2phY2siLCJodHRwczovL2p1ZWdvc2dyYXRpc3B1bnRvY29tLmdpdGh1Yi5pby9nYW1lcy9odG1sNS9ibGFja2phY2svaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJhc21hbGx3b3JsZEN1cCIsIkEgU21hbGwgV29ybGQgQ3VwIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvYS1zbWFsbC13b3JsZC1jdXAvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJ0ZW5taW51dGVzdW50aWxEYXduIiwiMTAgTWludXRlcyBVbnRpbCBEYXduIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvMTAtbWludXRlcy10aWxsLWRhd24vaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJhc21hbGxXb3JsZGN1cCIsIkEgU21hbGwgV29ybGQgQ3VwIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvYS1zbWFsbC13b3JsZC1jdXAvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJtZXJnZU1lbG9uIiwiTWVyZ2UgTWVsbG9uIiwiaHR0cHM6Ly9qdWVnb3NncmF0aXNwdW50b2NvbS5naXRodWIuaW8vZ2FtZXMvaHRtbDUvbWVyZ2UtbWVsb24vaW5kZXguaHRtbCIsMCwiVGFrZXMgYSBMb25nIFRpbWUgVG8gTG9hZCwgQnV0IEl0IFdvcmtzIl0=",
+          "WyJwbGFudHN2c1pvbWJpZXMiLCJQbGFudHMgVlMgWm9tYmllcyIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2ZsYXNoL3B2ei9pbmRleC5odG1sIiwwLCIiXQ==",
+          "WyJyb2NrZXRQdWx0IiwiUm9ja2V0cHVsdCIsImh0dHBzOi8vanVlZ29zZ3JhdGlzcHVudG9jb20uZ2l0aHViLmlvL2dhbWVzL2h0bWw1L3JvY2tldHB1bHQvaW5kZXguaHRtbCIsMCwiIl0=",
+          "WyJndGFUaHJlZSIsIkdUQSIsImh0dHBzOi8vZ3RhdmMuYXJtZGV2LmNuLyIsMCwiIl0="
+        ];
+
+        const buttonsContainer = document.getElementById('buttonsContainer');
+        const entriesById = new Map();
+
+        function decodeEntry(b64) {
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return JSON.parse(new TextDecoder().decode(bytes));
+        }
+
+        function openGameInNewTab(url, message="") {
+          const win = window.open("about:blank", "_blank");
+          if (!win) return alert("Popup blocked! Allow popups for this site.");
+          win.document.body.style.margin = '0'; win.document.body.style.height = '100vh'; win.document.body.style.backgroundColor = 'black';
+          const iframe = win.document.createElement('iframe');
+          iframe.src = url; iframe.style.border = 'none'; iframe.style.width = '100vw'; iframe.style.height = '100vh';
+          win.document.body.appendChild(iframe);
+          if(message) win.alert(message);
+        }
+
+        ENCODED_ENTRIES.forEach((encoded) => {
+          try {
+            const [id, title, url, directFlag, tip] = decodeEntry(encoded);
+            entriesById.set(id, { url, directFlag: Boolean(directFlag), tip: tip || "" });
+            const btn = document.createElement('button');
+            btn.id = id;
+            btn.className = 'game-button';
+            btn.textContent = title;
+            buttonsContainer.appendChild(btn);
+          } catch (e) {
+            console.warn("Skipped malformed entry:", e);
+          }
+        });
+
+        buttonsContainer.addEventListener('click', (e) => {
+          const btn = e.target.closest('.game-button');
+          if (!btn) return;
+          const entry = entriesById.get(btn.id);
+          if (!entry || !entry.url) return;
+          if (entry.directFlag) {
+            window.open(entry.url, '_blank', entry.tip || undefined);
+          } else {
+            openGameInNewTab(entry.url, entry.tip);
+          }
+        });
+
+        // -- VERSION CHECKER SCRIPT --
+        const CURRENT_VERSION = "90"; // VERSION
+        const VERSION_URL = 'https://pastebin.com/raw/nr9ADxE7';
+        const VERSION_PROXY = `https://api.allorigins.win/raw?url=${encodeURIComponent(VERSION_URL)}`;
+
+        async function checkVersion() {
+          
+            if (VERSION_URL.includes('YOUR_VERSION_PASTE_ID')) return;
+
+            try {
+                const response = await fetch(VERSION_PROXY, { cache: "no-store" });
+                if (!response.ok) throw new Error("Network response was not ok");
+        
+                const remoteVersion = await response.text();
+                const cleanedVersion = remoteVersion.trim();
+
+                if (cleanedVersion && cleanedVersion !== CURRENT_VERSION) {
+                    console.log(`New version detected: ${cleanedVersion}. Reloading...`);
+                    window.location.reload();
+                }
+            } catch (error) {
+                console.error("Failed to check version updates:", error);
+            }
+        }
+
+        setInterval(checkVersion, 120000);
+
+        checkVersion();
+
+
+        // PASTEBIN GLOBAL MESSAGES CRAP
+        const pastebinRawUrl = 'https://pastebin.com/raw/Jtgt3dS0'; 
+        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(pastebinRawUrl)}`;
+        let lastMessage = "";
+
+        async function checkForGlobalMessage() {
+            if (pastebinRawUrl === 'YOUR_PASTEBIN_RAW_URL_HERE') return; 
+            try {
+                const response = await fetch(proxyUrl, { cache: "no-store" });
+                const currentText = await response.text();
+                const trimmedText = currentText.trim();
+
+                if (trimmedText !== lastMessage && trimmedText !== "") {
+                    lastMessage = trimmedText;
+                    const banner = document.getElementById('globalBanner');
+                    banner.innerText = trimmedText;
+                    banner.style.display = 'block';
+                    setTimeout(() => { banner.style.display = 'none'; }, 10000);
+                }
+            } catch (error) {
+                console.error("Failed to check global message:", error);
+            }
+        }
+        setInterval(checkForGlobalMessage, 15000);
+        checkForGlobalMessage(); 
+
+        // old admin panel, delete later
+        const ADMIN_PASSWORD = "16502690"; 
+        const adminLockBtn = document.getElementById('adminLockBtn');
+        const adminToggleBtn = document.getElementById('adminToggleBtn');
+        const adminOverlay = document.getElementById('adminOverlay');
+        const adminPromptDiv = document.getElementById('adminPromptDiv');
+        const adminPanelDiv = document.getElementById('adminPanelDiv');
+        const adminPasswordInput = document.getElementById('adminPasswordInput');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const cancelPromptBtn = document.getElementById('cancelPromptBtn');
+        const adminMessageInput = document.getElementById('adminMessageInput');
+        const sendBroadcastBtn = document.getElementById('sendBroadcastBtn');
+        const closePanelBtn = document.getElementById('closePanelBtn');
+        const adminStatus = document.getElementById('adminStatus');
+
+        adminLockBtn.onclick = () => {
+          adminOverlay.style.display = 'flex'; adminPromptDiv.style.display = 'block';
+          adminPanelDiv.style.display = 'none'; adminPasswordInput.value = ''; adminPasswordInput.focus();
+        };
+        cancelPromptBtn.onclick = () => adminOverlay.style.display = 'none';
+        verifyBtn.onclick = () => {
+          if (adminPasswordInput.value === ADMIN_PASSWORD) {
+            adminLockBtn.style.display = 'none'; adminPromptDiv.style.display = 'none';
+            adminPanelDiv.style.display = 'block'; adminMessageInput.focus();
+          } else {
+            window.location.reload(); 
+          }
+        };
+        adminPasswordInput.addEventListener("keypress", (e) => e.key === "Enter" && verifyBtn.click());
+        closePanelBtn.onclick = () => {
+          adminOverlay.style.display = 'none'; adminToggleBtn.style.display = 'block';
+        };
+        adminToggleBtn.onclick = () => {
+          adminOverlay.style.display = 'flex'; adminPanelDiv.style.display = 'block';
+          adminPromptDiv.style.display = 'none'; adminMessageInput.focus();
+        };
+        sendBroadcastBtn.onclick = async () => {
+          const text = adminMessageInput.value;
+          if (!text) return;
+          adminStatus.innerText = "Sending..."; adminStatus.style.color = "#aaa";
+          try {
+            const res = await fetch('/api/send-message', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text: text, secretPassword: adminPasswordInput.value })
+            });
+            if (res.ok) {
+              adminStatus.innerText = "Message sent!"; adminStatus.style.color = "lightgreen";
+              adminMessageInput.value = '';
+              setTimeout(() => { closePanelBtn.click(); adminStatus.innerText = ""; }, 2000);
+            } else {
+              adminStatus.innerText = "Failed. Check Vercel logs."; adminStatus.style.color = "red";
+            }
+          } catch (err) {
+            adminStatus.innerText = "Network error."; adminStatus.style.color = "red";
+          }
+        };
+        adminMessageInput.addEventListener("keypress", (e) => e.key === "Enter" && sendBroadcastBtn.click());
+    </script>
+    
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
+      import { getDatabase, ref, onValue, push, onDisconnect, set } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-database.js";
+      
+      const firebaseConfig = {
+        apiKey: "AIzaSyAk-UfKf45Y9p01Vfkr574_Y45acEbIJzg",
+        authDomain: "byz-online-users.firebaseapp.com",
+        databaseURL: "https://byz-online-users-default-rtdb.firebaseio.com",
+        projectId: "byz-online-users",
+        storageBucket: "byz-online-users.firebasestorage.app",
+        messagingSenderId: "154741065924",
+        appId: "1:154741065924:web:49ddd5b319b1a10045e191"
+      };
+
+  
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+  
+      const userCountSpan = document.getElementById('userCount');
+      const connectionsRef = ref(db, 'connections');
+      const connectedRef = ref(db, '.info/connected');
+
+  
+      onValue(connectedRef, (snap) => {
+        if (snap.val() === true) {
+          
+          const con = push(connectionsRef);
+
+          
+          onDisconnect(con).remove();
+
+          
+          set(con, true);
+        }
+      });
+
+      
+      onValue(connectionsRef, (snap) => {
+        if (snap.exists()) {
+          
+          const count = Object.keys(snap.val()).length;
+          userCountSpan.innerText = count;
+        } else {
+          userCountSpan.innerText = "0";
+        }
+      });
+    </script>
+  </body>
+</html>
