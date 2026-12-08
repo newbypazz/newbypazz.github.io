@@ -19,10 +19,24 @@
         position: fixed;
         inset: 0;
         display: flex;
+        flex-direction: column;
+        gap: 8px;
         align-items: center;
         justify-content: center;
+        text-align: center;
+        padding: 20px;
         background: #000;
         z-index: 10;
+      }
+      #errCode {
+        color: #ff4444;
+        font-weight: bold;
+        font-size: 18px;
+      }
+      #errDetail {
+        color: #aaa;
+        font-size: 13px;
+        max-width: 600px;
       }
       iframe {
         width: 100vw;
@@ -33,13 +47,22 @@
     </style>
   </head>
   <body>
-    <div id="status">Initializing...</div>
+    <div id="status">
+      <div id="errCode">Initializing...</div>
+      <div id="errDetail"></div>
+    </div>
     <iframe id="appFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
 
     <script>
       const PAYLOAD_URL = "./realsite/site.enc";
-      // Replace with your own strong passphrase (must match your encryption script)
+      // Must match PASSPHRASE in encrypt-site.js
       const PASSPHRASE = "change-this-to-your-secret-passphrase";
+
+      function showError(code, detail) {
+        console.error(`[${code}]`, detail);
+        document.getElementById("errCode").textContent = `Unable to load application. (${code})`;
+        document.getElementById("errDetail").textContent = detail || "";
+      }
 
       async function deriveKey(passphrase, salt) {
         const enc = new TextEncoder();
@@ -68,17 +91,42 @@
       async function loadEncryptedSite() {
         const statusEl = document.getElementById("status");
         const frame = document.getElementById("appFrame");
+        let stage = "ERR_INIT";
 
         try {
-          const res = await fetch(PAYLOAD_URL, { cache: "no-store" });
-          if (!res.ok) throw new Error(`Failed to fetch payload (${res.status})`);
+          if (location.protocol === "file:") {
+            stage = "ERR_FILE_PROTOCOL";
+            throw new Error("Opened via file:// — run a local HTTP server instead.");
+          }
 
+          if (!window.crypto || !window.crypto.subtle) {
+            stage = "ERR_NO_SUBTLE_CRYPTO";
+            throw new Error("Web Crypto subtle API requires HTTPS or localhost.");
+          }
+
+          stage = "ERR_FETCH_FAIL";
+          const res = await fetch(PAYLOAD_URL, { cache: "no-store" });
+          if (!res.ok) {
+            stage = `ERR_HTTP_${res.status}`;
+            throw new Error(`HTTP ${res.status} while fetching ${PAYLOAD_URL}`);
+          }
+
+          stage = "ERR_READ_BYTES";
           const buffer = await res.arrayBuffer();
           const bytes = new Uint8Array(buffer);
 
-          // Expected binary layout: [16-byte salt][12-byte IV][ciphertext...]
-          if (bytes.length < 29) throw new Error("Invalid encrypted payload");
+          if (bytes.length < 29) {
+            stage = "ERR_SHORT_PAYLOAD";
+            throw new Error(`Payload too short (${bytes.length} bytes). Expected encrypted site.enc.`);
+          }
 
+          // Detect plain text / HTML accidentally saved as site.enc
+          if (bytes[0] === 0x3c /* '<' */) {
+            stage = "ERR_UNENCRYPTED_HTML";
+            throw new Error("site.enc starts with '<' (looks like plain HTML, not encrypted bytes).");
+          }
+
+          stage = "ERR_DECRYPT_FAILED";
           const salt = bytes.slice(0, 16);
           const iv = bytes.slice(16, 28);
           const ciphertext = bytes.slice(28);
@@ -90,12 +138,14 @@
             ciphertext
           );
 
-          const html = new TextDecoder().decode(decryptedBuffer);
+          stage = "ERR_BAD_UTF8";
+          const html = new TextDecoder("utf-8", { fatal: true }).decode(decryptedBuffer);
+
+          stage = "ERR_FRAME_INJECT";
           frame.srcdoc = html;
           statusEl.style.display = "none";
         } catch (err) {
-          console.error(err);
-          statusEl.textContent = "Unable to load application.";
+          showError(stage, err && err.message ? err.message : String(err));
         }
       }
 
