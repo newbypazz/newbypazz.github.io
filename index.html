@@ -69,6 +69,16 @@
         return new TextDecoder("utf-8").decode(bytes);
       }
 
+      function tryCloseLauncher() {
+        try {
+          window.opener = null;
+          window.open("", "_self");
+          window.close();
+        } catch (err) {
+          console.warn("Could not close launcher tab:", err);
+        }
+      }
+
       function launchNewTab() {
         const msg = document.getElementById("msg");
         try {
@@ -76,14 +86,16 @@
           const win = window.open("", "_blank");
 
           if (!win) {
-            msg.textContent = "Popup was blocked by your browser. Allow popups for this to be instant!\nClick the button below to open it.";
+            msg.textContent = "Popup was blocked by your browser. Click the button below to open it. \nALLOW POPUPS FOR IT TO AUTOMATICALLY OPEN!";
             return;
           }
 
           win.document.open();
           win.document.write(html);
           win.document.close();
-          msg.textContent = "Opened in a new tab, you can close this now!";
+
+          msg.textContent = "Opened in a new tab.";
+          setTimeout(tryCloseLauncher, 150);
         } catch (err) {
           console.error(err);
           msg.textContent = "Failed to decode or open content.";
