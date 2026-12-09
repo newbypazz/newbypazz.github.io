@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Loading...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap" rel="stylesheet" />
     <style>
       html, body {
         margin: 0;
@@ -15,28 +16,34 @@
         font-family: 'Roboto Mono', monospace;
         overflow: hidden;
       }
-      #status {
+      #loader {
         position: fixed;
         inset: 0;
         display: flex;
         flex-direction: column;
-        gap: 8px;
         align-items: center;
         justify-content: center;
-        text-align: center;
-        padding: 20px;
+        gap: 10px;
         background: #000;
         z-index: 10;
+        text-align: center;
+        padding: 20px;
       }
-      #errCode {
-        color: #ff4444;
-        font-weight: bold;
-        font-size: 18px;
+      .spinner {
+        width: 48px;
+        height: 48px;
+        border: 4px solid rgba(255, 0, 0, 0.25);
+        border-top-color: #ff0000;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
       }
-      #errDetail {
-        color: #aaa;
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      #errMsg {
+        color: #ff5555;
         font-size: 13px;
-        max-width: 600px;
+        max-width: 520px;
       }
       iframe {
         width: 100vw;
@@ -47,109 +54,51 @@
     </style>
   </head>
   <body>
-    <div id="status">
-      <div id="errCode">Initializing...</div>
-      <div id="errDetail"></div>
+    <div id="loader">
+      <div class="spinner"></div>
+      <div id="statusText">Loading...</div>
+      <div id="errMsg"></div>
     </div>
-    <iframe id="appFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
+
+    <iframe
+      id="siteFrame"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+    ></iframe>
 
     <script>
-      const PAYLOAD_URL = "./realsite/site.enc";
-      // Must match PASSPHRASE in encrypt-site.js
-      const PASSPHRASE = "change-this-to-your-secret-passphrase";
+      const TARGET_URL = "./realsite/site.html";
 
-      function showError(code, detail) {
-        console.error(`[${code}]`, detail);
-        document.getElementById("errCode").textContent = `Unable to load application. (${code})`;
-        document.getElementById("errDetail").textContent = detail || "";
-      }
-
-      async function deriveKey(passphrase, salt) {
-        const enc = new TextEncoder();
-        const keyMaterial = await crypto.subtle.importKey(
-          "raw",
-          enc.encode(passphrase),
-          "PBKDF2",
-          false,
-          ["deriveKey"]
-        );
-
-        return crypto.subtle.deriveKey(
-          {
-            name: "PBKDF2",
-            salt,
-            iterations: 100000,
-            hash: "SHA-256"
-          },
-          keyMaterial,
-          { name: "AES-GCM", length: 256 },
-          false,
-          ["decrypt"]
-        );
-      }
-
-      async function loadEncryptedSite() {
-        const statusEl = document.getElementById("status");
-        const frame = document.getElementById("appFrame");
-        let stage = "ERR_INIT";
+      async function autoBoot() {
+        const loader = document.getElementById("loader");
+        const statusText = document.getElementById("statusText");
+        const errMsg = document.getElementById("errMsg");
+        const frame = document.getElementById("siteFrame");
 
         try {
-          if (location.protocol === "file:") {
-            stage = "ERR_FILE_PROTOCOL";
-            throw new Error("Opened via file:// — run a local HTTP server instead.");
-          }
-
-          if (!window.crypto || !window.crypto.subtle) {
-            stage = "ERR_NO_SUBTLE_CRYPTO";
-            throw new Error("Web Crypto subtle API requires HTTPS or localhost.");
-          }
-
-          stage = "ERR_FETCH_FAIL";
-          const res = await fetch(PAYLOAD_URL, { cache: "no-store" });
+          const res = await fetch(TARGET_URL, { cache: "no-store" });
           if (!res.ok) {
-            stage = `ERR_HTTP_${res.status}`;
-            throw new Error(`HTTP ${res.status} while fetching ${PAYLOAD_URL}`);
+            throw new Error(`HTTP ${res.status} loading ${TARGET_URL}`);
           }
 
-          stage = "ERR_READ_BYTES";
-          const buffer = await res.arrayBuffer();
-          const bytes = new Uint8Array(buffer);
-
-          if (bytes.length < 29) {
-            stage = "ERR_SHORT_PAYLOAD";
-            throw new Error(`Payload too short (${bytes.length} bytes). Expected encrypted site.enc.`);
+          const rawHtml = await res.text();
+          if (!rawHtml || !rawHtml.trim()) {
+            throw new Error("Empty response from target file.");
           }
 
-          // Detect plain text / HTML accidentally saved as site.enc
-          if (bytes[0] === 0x3c /* '<' */) {
-            stage = "ERR_UNENCRYPTED_HTML";
-            throw new Error("site.enc starts with '<' (looks like plain HTML, not encrypted bytes).");
-          }
+          frame.onload = () => {
+            loader.style.display = "none";
+          };
 
-          stage = "ERR_DECRYPT_FAILED";
-          const salt = bytes.slice(0, 16);
-          const iv = bytes.slice(16, 28);
-          const ciphertext = bytes.slice(28);
-
-          const key = await deriveKey(PASSPHRASE, salt);
-          const decryptedBuffer = await crypto.subtle.decrypt(
-            { name: "AES-GCM", iv },
-            key,
-            ciphertext
-          );
-
-          stage = "ERR_BAD_UTF8";
-          const html = new TextDecoder("utf-8", { fatal: true }).decode(decryptedBuffer);
-
-          stage = "ERR_FRAME_INJECT";
-          frame.srcdoc = html;
-          statusEl.style.display = "none";
+          // Inject via srcdoc so the top-level document stays clean
+          frame.srcdoc = rawHtml;
         } catch (err) {
-          showError(stage, err && err.message ? err.message : String(err));
+          console.error(err);
+          statusText.textContent = "Failed to load site.";
+          errMsg.textContent = err && err.message ? err.message : String(err);
         }
       }
 
-      loadEncryptedSite();
+      window.addEventListener("DOMContentLoaded", autoBoot);
     </script>
   </body>
 </html>
