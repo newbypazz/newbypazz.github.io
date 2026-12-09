@@ -76,14 +76,14 @@
           const win = window.open("", "_blank");
 
           if (!win) {
-            msg.textContent = "Popup was blocked by your browser. Click the button below to open it.";
+            msg.textContent = "Popup was blocked by your browser. Allow popups for this to be instant!\nClick the button below to open it.";
             return;
           }
 
           win.document.open();
           win.document.write(html);
           win.document.close();
-          msg.textContent = "Opened in a new tab.";
+          msg.textContent = "Opened in a new tab, you can close this now!";
         } catch (err) {
           console.error(err);
           msg.textContent = "Failed to decode or open content.";
