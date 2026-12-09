@@ -45,7 +45,7 @@
             throw new Error("Missing MASKED_CODE");
           }
           if (MASKED_CODE.length % 2 !== 0) {
-            throw new Error("Invalid hex length");
+            throw new Error("Invalid Hex Length");
           }
 
           const bytes = new Uint8Array(MASKED_CODE.length / 2);
@@ -61,7 +61,7 @@
           document.close();
         } catch (err) {
           console.error(err);
-          document.getElementById("status").textContent = "Unable to load application.";
+          document.getElementById("status").textContent = "Loading Failed";
         }
       })();
     </script>
