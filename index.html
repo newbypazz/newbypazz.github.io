@@ -66,7 +66,7 @@
     ></iframe>
 
     <script>
-      const TARGET_URL = "./realsite/site.html";
+      const TARGET_URL = "./load/site.html";
 
       async function autoBoot() {
         const loader = document.getElementById("loader");
@@ -89,7 +89,6 @@
             loader.style.display = "none";
           };
 
-          // Inject via srcdoc so the top-level document stays clean
           frame.srcdoc = rawHtml;
         } catch (err) {
           console.error(err);
